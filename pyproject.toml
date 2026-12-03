@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mrp-engine"
+version = "0.1.0"
+description = "Material requirements planning: multi-level BOM explosion, netting, lot sizing, capacity, pegging, incremental re-planning"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "Jack Mbuyi" }]
+dependencies = ["pydantic>=2.6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "hypothesis>=6"]
+
+[project.scripts]
+mrp = "mrp.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mrp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
